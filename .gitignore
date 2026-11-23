@@ -1,1 +1,4 @@
 node_modules/
+api/database/*.db
+api/database/*.db-journal
+api/database/*.db-wal

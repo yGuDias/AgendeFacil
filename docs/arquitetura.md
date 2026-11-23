@@ -21,3 +21,15 @@
 - **Modularização (`ES Modules`):** A camada de comunicação foi isolada em `src/api.js` com `export`, sendo importada em `src/script.js` via `import`.
 - **Fetch API e `async/await`:** Implementamos `buscarServicos()` (consulta assíncrona a `src/api/servicos.json`) e `enviarAgendamento(dados)` (simulação assíncrona de submissão do formulário).
 - **Gestão de Estados:** A interface trata explicitamente os estados de **carregamento** ("Carregando serviços..." / "Enviando agendamento..."), **sucesso** (renderização dinâmica dos cartões e confirmação do agendamento) e **erro** (mensagens amigáveis em caso de falha de rede ou resposta inválida).
+
+## Etapa 06 — API REST da Aplicação
+- **Servidor e Framework:** Adoção de **Node.js** com **Express** e **CORS** na pasta `api/`, separando o back-end do front-end estático (`src/`).
+- **Organização de Rotas e Responsabilidades:** Separação entre mapeamento de endpoints (`api/routes/agendamentos.routes.js`) e regras de validação/controle (`api/controllers/agendamentos.controller.js`).
+- **Contrato REST e JSON:** Disponibilização do recurso `/api/agendamentos` com as 5 operações (`GET`, `GET /:id`, `POST`, `PATCH` e `DELETE`), validação de entradas obrigatórias, mensagens de erro padronizadas e códigos HTTP coerentes (`200`, `201`, `400`, `404` e `500`).
+- **Armazenamento Inicial:** Uso temporário de arquivo JSON (`api/agendamentos.json`) antes da migração para banco de dados real na Etapa 07.
+
+## Etapa 07 — Persistência Real com SQLite e Repository Pattern
+- **Banco de Dados:** Substituição do arquivo estático `agendamentos.json` por banco relacional SQLite (`api/database/agendefacil.db`), escolhido pela simplicidade operacional, suporte a SQL padrão e integridade referencial.
+- **Modelagem Relacional:** Criação das tabelas `servicos` e `agendamentos` com relacionamento 1:N (`servico_id` como `FOREIGN KEY` com `ON DELETE RESTRICT`) e restrições `CHECK`/`UNIQUE`.
+- **Baixo Acoplamento:** Introdução da camada `api/repositories/`, isolando 100% das instruções SQL da camada de controle (`api/controllers/`) e das rotas (`api/routes/`).
+- **Tratamento de Erros de Persistência:** Captura explícita de exceções `SQLITE_CONSTRAINT` (conflitos de unicidade e chave estrangeira retornando HTTP `409`/`400`) e falhas gerais retornando HTTP `500` de forma padronizada.

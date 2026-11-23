@@ -11,6 +11,7 @@ Pequenos prestadores de serviço que controlam horários manualmente (por mensag
 - **CSS3:** Estilização responsiva utilizando Flexbox, CSS Grid e Media Queries.
 - **JavaScript (ES Modules):** Interatividade no front-end, validação de formulários, manipulação do DOM e comunicação assíncrona (`Fetch API`, `async/await`).
 - **JSON:** Estrutura de dados simulada para consulta assíncrona (`src/api/servicos.json`).
+- SQLite (persistência relacional com bibliotecas sqlite e sqlite3 — Etapa 07)
 
 ## Instruções para Execução
 1. Abra a pasta do projeto no Cursor ou VS Code.
@@ -29,7 +30,9 @@ Pequenos prestadores de serviço que controlam horários manualmente (por mensag
 - Validação de datas, validação de entradas inválidas e atualização dinâmica de status na tabela (Etapa 04).
 - Modularização com ES Modules (`script.js` e `api.js`), consulta e envio assíncrono simulado com tratamento de estados (Etapa 05).
 - API REST em Node.js + Express com CRUD completo para `agendamentos` (Etapa 06).
+- Persistência real em banco de dados relacional SQLite com entidades relacionadas (servicos e agendamentos), CRUD completo, validações e tratamento de erros de integridade
 
 ## Limitações Conhecidas
-- A aplicação encontra-se na etapa de Front-end modularizado com dados simulados em JSON; as alterações de status na tabela e novos agendamentos ainda não possuem persistência definitiva em banco de dados real.
+-O front-end estático em src/ ainda precisa ser integrado dinamicamente aos novos endpoints da API nas próximas etapas; não há autenticação de usuários implementada nesta etapa
 - A API da Etapa 06 utiliza persistência em arquivo JSON local sem banco de dados relacional configurado e ainda não está integrada diretamente às páginas HTML do front-end.
+

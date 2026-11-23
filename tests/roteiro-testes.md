@@ -22,3 +22,13 @@ Este documento registra os testes funcionais, de responsividade e de integraçã
 - **Teste 1:** Consulta de listagem (`GET /api/agendamentos`) e consulta por ID (`GET /api/agendamentos/:id`). *Status: Passou.*
 - **Teste 2:** Criação (`POST /api/agendamentos`), atualização (`PATCH /api/agendamentos/:id`) e exclusão (`DELETE /api/agendamentos/:id`). *Status: Passou.*
 - **Teste 3:** Validação de entradas inválidas (`400`) e ID inexistente (`404`) conforme `docs/etapa-06.md` e `api/postman_collection.json`. *Status: Passou.*
+
+## Etapa 07 — Persistência e CRUD com Banco de Dados (SQLite)
+- **Teste 1 (`GET /api/servicos`):** Verificação da carga inicial (seed) automática com os 3 serviços padrão no banco SQLite. *Status: Passou.*
+- **Teste 2 (`POST /api/servicos`):** Cadastro de novo serviço (`Hidratação Capilar`), validando geração de ID incremental (`id: 4`). *Status: Passou.*
+- **Teste 3 (`POST /api/agendamentos`):** Criação de agendamento relacionado via chave estrangeira (`servico_id: 1`), retornando os dados do serviço via `INNER JOIN`. *Status: Passou.*
+- **Teste 4 (`GET /api/agendamentos`):** Listagem de agendamentos persistidos no SQLite com informações do serviço vinculado. *Status: Passou.*
+- **Teste 5 (`PATCH /api/agendamentos/1`):** Atualização do status do agendamento para `Confirmado`. *Status: Passou.*
+- **Teste 6 (Persistência pós-reinicialização):** Interrupção do servidor (`Ctrl + C`), reinício com `npm start` e nova execução de `GET /api/agendamentos`, confirmando a manutenção dos dados em disco. *Status: Passou.*
+- **Teste 7 (Erro de integridade referencial):** Tentativa de `DELETE /api/servicos/1` com agendamento vinculado, confirmando o bloqueio (`ON DELETE RESTRICT`) com resposta `409 Conflict`. *Status: Passou.*
+- **Teste 8 (`DELETE /api/agendamentos/1`):** Exclusão do agendamento cadastrado no banco de dados. *Status: Passou.*

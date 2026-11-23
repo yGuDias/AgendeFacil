@@ -30,3 +30,21 @@ As capturas de tela documentam o comportamento do layout nos 3 viewports padroni
 | **Tratamento de carregamento** | Exibição da mensagem *"Carregando serviços..."* enquanto a requisição assíncrona está em andamento. | `docs/evidencias/etapa-05/etapa05-carregamento.png` |
 | **Tratamento de sucesso** | Construção dinâmica dos cartões `<article>` quando o `fetch` resolve com sucesso. | `docs/evidencias/etapa-05/etapa05-sucesso.png` |
 | **Tratamento de erro** | Exibição de mensagem de erro em vermelho quando a requisição assíncrona falha. | `docs/evidencias/etapa-05/etapa05-erro.png` |
+
+## Etapa 06 — API REST da Aplicação
+Na Etapa 06, a comprovação de funcionamento da API REST (endpoints `GET`, `GET /:id`, `POST`, `PATCH` e `DELETE`, validações e códigos HTTP) foi registrada por meio da coleção de testes e da documentação de requisições e respostas:
+
+| Requisito (Etapa 06) | Comprovação | Evidência (Arquivo) |
+| :--- | :--- | :--- |
+| **Endpoints e exemplos de requisições/respostas** | Documentação completa das rotas `/api/agendamentos`, payloads JSON e códigos HTTP (`200`, `201`, `400`, `404`). | `docs/etapa-06.md` |
+| **Coleção executável para testes** | Coleção compatível com Postman, Insomnia e Thunder Client com as 5 operações obrigatórias. | `api/postman_collection.json` |
+| **Roteiro de validação** | Registro da execução e aprovação dos testes das rotas e erros. | `tests/roteiro-testes.md` |
+
+## Etapa 07 — Persistência e CRUD com Banco de Dados (SQLite)
+
+| Requisito (Etapa 07) | Comprovação | Evidência (Arquivo) |
+| :--- | :--- | :--- |
+| **Entidades relacionadas e CRUD de Serviços** | Listagem inicial (seed) e criação de serviço no SQLite. | `evidencias/etapa-07/etapa07-crud-servicos.png` |
+| **CRUD de Agendamentos com Relacionamento (JOIN)** | Criação, consulta com `servico_id`/`servico_nome` e atualização via `PATCH`. | `evidencias/etapa-07/etapa07-crud-agendamentos.png` |
+| **Persistência entre reinicializações** | Servidor interrompido (`Ctrl + C`), reiniciado (`npm start`) e dados mantidos no banco. | `evidencias/etapa-07/etapa07-persistencia-reinicio.png` |
+| **Validações e erros de persistência** | Bloqueio de exclusão de serviço vinculado (`409 Conflict` / `FOREIGN KEY`). | `evidencias/etapa-07/etapa07-erro-integridade.png` |
