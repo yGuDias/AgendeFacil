@@ -48,3 +48,15 @@ Na Etapa 06, a comprovação de funcionamento da API REST (endpoints `GET`, `GET
 | **CRUD de Agendamentos com Relacionamento (JOIN)** | Criação, consulta com `servico_id`/`servico_nome` e atualização via `PATCH`. | `evidencias/etapa-07/etapa07-crud-agendamentos.png` |
 | **Persistência entre reinicializações** | Servidor interrompido (`Ctrl + C`), reiniciado (`npm start`) e dados mantidos no banco. | `evidencias/etapa-07/etapa07-persistencia-reinicio.png` |
 | **Validações e erros de persistência** | Bloqueio de exclusão de serviço vinculado (`409 Conflict` / `FOREIGN KEY`). | `evidencias/etapa-07/etapa07-erro-integridade.png` |
+
+## Etapa 08 — Aplicação com Framework Front-End (React + Vite)
+
+| Requisito (Etapa 08) | Comprovação | Evidência (Arquivo) |
+| :--- | :--- | :--- |
+| **Consumo da API própria (`GET /api/servicos`)** | Vitrine de serviços renderizada dinamicamente na tela Início. | `docs/evidencias/etapa-08/etapa08-inicio-servicos.png` |
+| **Formulários e criação (`POST /api/agendamentos`)** | Cadastro de novo agendamento com status inicial `Pendente` e alerta de sucesso. | `docs/evidencias/etapa-08/etapa08-criar-agendamento.png` |
+| **Consulta e gerenciamento de estado (`GET /api/agendamentos`)** | Listagem atualizada no Painel Administrativo com filtro e `StatusBadge`. | `docs/evidencias/etapa-08/etapa08-consultar-painel.png` |
+| **Visualização individual (`GET /api/agendamentos/:id`)** | Abertura do painel de detalhes consultando o registro individual na API. | `docs/evidencias/etapa-08/etapa08-visualizar-detalhes.png` |
+| **Edição e reutilização de componente (`PUT /api/agendamentos/:id`)** | Reaproveitamento de `AgendamentoForm` para alterar dados/status e atualizar a interface. | `docs/evidencias/etapa-08/etapa08-editar-agendamento.png` |
+| **Exclusão e atualização da UI (`DELETE /api/agendamentos/:id`)** | Remoção de agendamento com atualização imediata da tabela e persistência no SQLite. | `docs/evidencias/etapa-08/etapa08-excluir-agendamento.png` |
+| **Tratamento de erros e carregamento** | Exibição de feedback amigável (`FeedbackMessage`) ao falhar a conexão com a API. | `docs/evidencias/etapa-08/etapa08-erro-api.png` |

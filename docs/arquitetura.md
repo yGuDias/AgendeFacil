@@ -33,3 +33,9 @@
 - **Modelagem Relacional:** Criação das tabelas `servicos` e `agendamentos` com relacionamento 1:N (`servico_id` como `FOREIGN KEY` com `ON DELETE RESTRICT`) e restrições `CHECK`/`UNIQUE`.
 - **Baixo Acoplamento:** Introdução da camada `api/repositories/`, isolando 100% das instruções SQL da camada de controle (`api/controllers/`) e das rotas (`api/routes/`).
 - **Tratamento de Erros de Persistência:** Captura explícita de exceções `SQLITE_CONSTRAINT` (conflitos de unicidade e chave estrangeira retornando HTTP `409`/`400`) e falhas gerais retornando HTTP `500` de forma padronizada.
+
+## Etapa 08 — Aplicação com Framework Front-End (React + Vite)
+- **Framework e Empacotador:** Adoção de **React** com **Vite** em `frontend/`, mantendo `src/` preservado como histórico evolutivo das Etapas 02–05 e integrando diretamente com a API REST + SQLite em `api/`.
+- **Componentização e Reutilização:** Separação da interface em componentes funcionais (`ServicosVitrine`, `AgendamentoForm`, `AgendamentoList`, `AgendamentoDetalhes`, `StatusBadge` e `FeedbackMessage`), reutilizando `AgendamentoForm` para criação e edição, `StatusBadge` na tabela e nos detalhes, e `FeedbackMessage` para carregamento, sucesso e erro.
+- **Gerenciamento de Estado e Comunicação:** Estado compartilhado concentrado em `App.jsx` via `useState` e carga inicial via `useEffect`, utilizando fluxo unidirecional com passagem de dados por `props` e eventos por `callbacks` dos filhos para o pai.
+- **Desacoplamento de Rede:** Toda comunicação HTTP (`Fetch API` + `async/await`) foi isolada em `frontend/src/services/api.js`, centralizando tratamento de erros de rede e de status HTTP para toda a jornada `consultar → visualizar → criar → editar → excluir`.

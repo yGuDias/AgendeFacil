@@ -32,3 +32,12 @@ Este documento registra os testes funcionais, de responsividade e de integraçã
 - **Teste 6 (Persistência pós-reinicialização):** Interrupção do servidor (`Ctrl + C`), reinício com `npm start` e nova execução de `GET /api/agendamentos`, confirmando a manutenção dos dados em disco. *Status: Passou.*
 - **Teste 7 (Erro de integridade referencial):** Tentativa de `DELETE /api/servicos/1` com agendamento vinculado, confirmando o bloqueio (`ON DELETE RESTRICT`) com resposta `409 Conflict`. *Status: Passou.*
 - **Teste 8 (`DELETE /api/agendamentos/1`):** Exclusão do agendamento cadastrado no banco de dados. *Status: Passou.*
+
+## Etapa 08 — Aplicação com Framework Front-End (React + Vite)
+- **Teste 1 (Consulta de serviços e comunicação entre telas):** Acesso à aba **Início**, listagem dos serviços vindos de `GET /api/servicos` e clique em **Agendar este serviço**, redirecionando para **Agendar Horário** com o serviço pré-selecionado. *Status: Passou.*
+- **Teste 2 (Validação e Criação — `POST /api/agendamentos`):** Verificação do bloqueio de datas anteriores a hoje, preenchimento do formulário e criação de novo agendamento com status automático `Pendente` e feedback de sucesso. *Status: Passou.*
+- **Teste 3 (Consulta — `GET /api/agendamentos`):** Acesso ao **Painel Administrativo**, visualização do registro recém-criado na tabela, teste do filtro por status e confirmação de persistência após `F5`. *Status: Passou.*
+- **Teste 4 (Visualização individual — `GET /api/agendamentos/:id`):** Clique no botão **Visualizar** exibindo o card de detalhes com os dados completos do agendamento e do serviço vinculado. *Status: Passou.*
+- **Teste 5 (Edição — `PUT /api/agendamentos/:id` e `PATCH`):** Clique em **Editar**, liberação do seletor de status no formulário reutilizado, alteração para `Confirmado` e atualização automática da tabela e dos detalhes. *Status: Passou.*
+- **Teste 6 (Exclusão — `DELETE /api/agendamentos/:id`):** Clique em **Excluir**, confirmação da ação e remoção imediata do item da lista e do banco SQLite. *Status: Passou.*
+- **Teste 7 (Tratamento de carregamento e erros):** Interrupção temporária do servidor `api/` e clique em **Recarregar**, validando a exibição do banner de erro amigável sem quebra da interface. *Status: Passou.*
