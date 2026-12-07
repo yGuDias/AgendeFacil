@@ -44,10 +44,12 @@ Na Etapa 06, a comprovação de funcionamento da API REST (endpoints `GET`, `GET
 
 | Requisito (Etapa 07) | Comprovação | Evidência (Arquivo) |
 | :--- | :--- | :--- |
-| **Entidades relacionadas e CRUD de Serviços** | Listagem inicial (seed) e criação de serviço no SQLite. | `evidencias/etapa-07/etapa07-crud-servicos.png` |
-| **CRUD de Agendamentos com Relacionamento (JOIN)** | Criação, consulta com `servico_id`/`servico_nome` e atualização via `PATCH`. | `evidencias/etapa-07/etapa07-crud-agendamentos.png` |
-| **Persistência entre reinicializações** | Servidor interrompido (`Ctrl + C`), reiniciado (`npm start`) e dados mantidos no banco. | `evidencias/etapa-07/etapa07-persistencia-reinicio.png` |
-| **Validações e erros de persistência** | Bloqueio de exclusão de serviço vinculado (`409 Conflict` / `FOREIGN KEY`). | `evidencias/etapa-07/etapa07-erro-integridade.png` |
+| **Entidade `servicos` e operação `POST`** | Cadastro de novo serviço no SQLite gerando ID incremental (`id: 4`). | `docs/evidencias/etapa-07/etapa07-servicos-post.png` |
+| **Entidade `agendamentos`, relacionamento 1:N e `POST`** | Criação de agendamento vinculado a `servico_id: 1` com retorno via `INNER JOIN`. | `docs/evidencias/etapa-07/etapa07-agendamentos-post.png` |
+| **Operação de atualização (`PATCH`)** | Alteração de status do agendamento para `Confirmado` persistida no banco. | `docs/evidencias/etapa-07/etapa07-agendamentos-patch.png` |
+| **Operação de consulta (`GET`) e persistência pós-reinício** | Consulta após encerrar e reiniciar o servidor (`npm start`), comprovando dados mantidos em disco. | `docs/evidencias/etapa-07/etapa07-persistencia-reinicio.png` |
+| **Validações e erros de persistência (`FOREIGN KEY`)** | Bloqueio de exclusão de serviço vinculado a agendamento (`409 Conflict`). | `docs/evidencias/etapa-07/etapa07-erro-integridade.png` |
+| **Operação de exclusão (`DELETE`)** | Remoção de agendamento existente no banco de dados. | `docs/evidencias/etapa-07/etapa07-agendamentos-delete.png` |
 
 ## Etapa 08 — Aplicação com Framework Front-End (React + Vite)
 

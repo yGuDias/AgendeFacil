@@ -33,6 +33,7 @@
 - **Modelagem Relacional:** Criação das tabelas `servicos` e `agendamentos` com relacionamento 1:N (`servico_id` como `FOREIGN KEY` com `ON DELETE RESTRICT`) e restrições `CHECK`/`UNIQUE`.
 - **Baixo Acoplamento:** Introdução da camada `api/repositories/`, isolando 100% das instruções SQL da camada de controle (`api/controllers/`) e das rotas (`api/routes/`).
 - **Tratamento de Erros de Persistência:** Captura explícita de exceções `SQLITE_CONSTRAINT` (conflitos de unicidade e chave estrangeira retornando HTTP `409`/`400`) e falhas gerais retornando HTTP `500` de forma padronizada.
+- **Simplificação da Entidade Cliente:** Em relação à modelagem conceitual da Etapa 01, optou-se por manter os dados do cliente (`cliente` e `telefone`) como atributos diretos da tabela `agendamentos` em vez de criar uma tabela separada `clientes`, priorizando agilidade no agendamento sem cadastro prévio e mantendo o relacionamento principal `1:N` entre `servicos` e `agendamentos`.
 
 ## Etapa 08 — Aplicação com Framework Front-End (React + Vite)
 - **Framework e Empacotador:** Adoção de **React** com **Vite** em `frontend/`, mantendo `src/` preservado como histórico evolutivo das Etapas 02–05 e integrando diretamente com a API REST + SQLite em `api/`.
